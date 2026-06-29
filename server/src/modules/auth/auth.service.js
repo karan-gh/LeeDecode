@@ -2,12 +2,12 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const prisma = require("../../config/prisma");
 
-const register = async (username, email, password) => {
-    const existingUser = await prisma.user.findFirst({
+const register = async (name, email, password) => {
+        const existingUser = await prisma.user.findFirst({
         where: {
             OR: [
                 { email },
-                { username }
+                { name }
             ]
         }
     });
@@ -20,7 +20,7 @@ const register = async (username, email, password) => {
 
     const user = await prisma.user.create({
         data: {
-            username,
+            name,
             email,
             passwordHash: hashedPassword
         }
@@ -28,7 +28,7 @@ const register = async (username, email, password) => {
 
     return {
         id: user.id,
-        username: user.username,
+        name: user.name,
         email: user.email
     };
 };
@@ -65,7 +65,7 @@ const login = async (email, password) => {
         token,
         user: {
             id: user.id,
-            username: user.username,
+            name: user.name,
             email: user.email
         }
     };

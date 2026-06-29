@@ -9,7 +9,7 @@ datasource db {
 
 model User {
   id            Int          @id @default(autoincrement())
-  username      String       @unique
+  name          String      
   email         String       @unique
   passwordHash  String
   createdAt     DateTime     @default(now())
@@ -47,6 +47,8 @@ model Problem {
   solutionCode  String
 
   displayOrder  Int
+  
+  difficulty    String @default("Easy")
 
   topicId       Int
   topic         Topic        @relation(fields: [topicId], references: [id], onDelete: Cascade)

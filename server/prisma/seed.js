@@ -2,9 +2,42 @@ const { PrismaClient } = require("@prisma/client");
 
 const prisma = new PrismaClient();
 
+const variableProblems = require("../data/javascript/variables");
+const functionProblems = require("../data/javascript/functions");
+const arrayProblems = require("../data/javascript/arrays");
+const objectProblems = require("../data/javascript/objects");
+const loopProblems = require("../data/javascript/loops");
+
+const topics = [
+    {
+        title: "Variables",
+        problems: variableProblems
+    },
+    {
+        title: "Functions",
+        problems: functionProblems
+    },
+    {
+        title: "Arrays",
+        problems: arrayProblems
+    },
+    {
+        title: "Objects",
+        problems: objectProblems
+    },
+    {
+        title: "Loops",
+        problems: loopProblems
+    }
+];
+
 async function main() {
 
-    let course = await prisma.course.findFirst();
+    let course = await prisma.course.findFirst({
+        where: {
+            title: "JavaScript"
+        }
+    });
 
     if (!course) {
         course = await prisma.course.create({
@@ -16,94 +49,71 @@ async function main() {
         });
     }
 
-    let variablesTopic = await prisma.topic.findFirst({
-        where: {
-            title: "Variables"
-        }
-    });
+    await prisma.testCase.deleteMany();
+    await prisma.problem.deleteMany();
+    await prisma.topic.deleteMany();
 
-    if (!variablesTopic) {
-        variablesTopic = await prisma.topic.create({
+    for (let t = 0; t < topics.length; t++) {
+
+        const currentTopic = topics[t];
+
+        const topic = await prisma.topic.create({
+
             data: {
-                title: "Variables",
-                displayOrder: 1,
+
+                title: currentTopic.title,
+
+                displayOrder: t + 1,
+
                 courseId: course.id
+
             }
+
         });
-    }
 
-    const problemCount = await prisma.problem.count();
+        for (let i = 0; i < currentTopic.problems.length; i++) {
 
-    if (problemCount === 0) {
+            const problem = currentTopic.problems[i];
 
-        await prisma.problem.create({
+            await prisma.problem.create({
 
-            data: {
+                data: {
 
-                title: "Variable Swap Bug",
+                    title: problem.title,
 
-                functionName: "swap",
+                    description: problem.description,
 
-                description: "Fix the function so it correctly swaps two variables.",
+                    starterCode: problem.starterCode,
 
-                starterCode: `function swap(a, b) {
+                    solutionCode: problem.solutionCode,
 
-    let temp = a;
-    a = a;
-    b = temp;
+                    functionName: problem.functionName,
 
-    return [a, b];
+                    difficulty: problem.difficulty,
 
-}`,
+                    displayOrder: i + 1,
 
-                solutionCode: `function swap(a, b) {
+                    topicId: topic.id,
 
-    let temp = a;
-    a = b;
-    b = temp;
+                    testCases: {
 
-    return [a, b];
+                        create: problem.tests.map(test => ({
 
-}`,
+                            testCode: JSON.stringify(test)
 
-                displayOrder: 1,
+                        }))
 
-                topicId: variablesTopic.id,
+                    }
 
-                testCases: {
-                    create: [
-                        {
-                            testCode: JSON.stringify({
-                                input: [2, 5],
-                                expected: [5, 2]
-                            })
-                        },
-                        {
-                            testCode: JSON.stringify({
-                                input: [10, 20],
-                                expected: [20, 10]
-                            })
-                        },
-                        {
-                            testCode: JSON.stringify({
-                                input: [-1, 8],
-                                expected: [8, -1]
-                            })
-                        }
-                    ]
                 }
 
-            }
+            });
 
-        });
-
-        console.log("Problem and test cases seeded.");
-
-    } else {
-
-        console.log("Problem already exists.");
+        }
 
     }
+
+    console.log("Database seeded successfully.");
 
 }
 

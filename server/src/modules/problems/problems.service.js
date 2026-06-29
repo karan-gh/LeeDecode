@@ -36,7 +36,20 @@ const getProblemById = async (problemId) => {
             id: true,
             title: true,
             description: true,
-            starterCode: true
+            starterCode: true,
+            difficulty: true,
+
+            topic: {
+                select: {
+                    title: true,
+
+                    course: {
+                        select: {
+                            title: true
+                        }
+                    }
+                }
+            }
         }
 
     });
