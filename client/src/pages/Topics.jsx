@@ -1,7 +1,18 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
+import Layout from "../components/Layout";
 import api from "../services/api";
+
+import {
+    Card,
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardFooter
+} from "@/components/ui/card";
+
+import { Button } from "@/components/ui/button";
 
 function Topics() {
 
@@ -11,13 +22,13 @@ function Topics() {
 
     useEffect(() => {
 
-        const fetchTopics = async () => {
+        async function fetchTopics() {
 
             const response = await api.get(`/topics/${courseId}`);
 
             setTopics(response.data.topics);
 
-        };
+        }
 
         fetchTopics();
 
@@ -25,29 +36,59 @@ function Topics() {
 
     return (
 
-        <div>
+        <Layout>
 
-            <h1>Topics</h1>
+            <h1 className="text-4xl font-bold mb-8">
+                Topics
+            </h1>
 
-            {
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
-                topics.map(topic => (
+                {topics.map(topic => (
 
-                    <div key={topic.id}>
+                    <Card
+                        key={topic.id}
+                        className="transition hover:shadow-xl hover:scale-[1.02]"
+                    >
 
-                        <Link to={`/problems/${topic.id}`}>
+                        <CardHeader>
 
-                            {topic.title}
+                            <CardTitle>
+                                📂 {topic.title}
+                            </CardTitle>
 
-                        </Link>
+                            <CardDescription>
 
-                    </div>
+                                Practice debugging problems.
 
-                ))
+                            </CardDescription>
 
-            }
+                        </CardHeader>
 
-        </div>
+                        <CardFooter>
+
+                            <Link
+                                to={`/problems/${topic.id}`}
+                                className="w-full"
+                            >
+
+                                <Button className="w-full">
+
+                                    Open Topic
+
+                                </Button>
+
+                            </Link>
+
+                        </CardFooter>
+
+                    </Card>
+
+                ))}
+
+            </div>
+
+        </Layout>
 
     );
 
