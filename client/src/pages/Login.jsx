@@ -40,9 +40,9 @@ function Login() {
 
     return (
 
-        <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="min-h-screen flex items-center justify-center bg-slate-950">
 
-            <Card className="w-[420px]">
+            <Card className="w-[420px] bg-slate-900 border-slate-800 text-white">
 
                 <CardHeader>
 

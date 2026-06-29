@@ -81,6 +81,23 @@ function Problem() {
 
                         </CardTitle>
 
+                            <div className="mb-6 flex gap-3 flex-wrap">
+
+                                <span className="px-3 py-1 rounded-full bg-green-600 text-white text-sm">
+                                    {problem.difficulty}
+                                </span>
+
+                                <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-sm">
+                                    {problem.topic.title}
+                                </span>
+
+                                <span className="px-3 py-1 rounded-full bg-purple-600 text-white text-sm">
+                                    {problem.topic.course.title}
+                                </span>
+
+                            </div>
+
+
                         <CardDescription>
 
                             Read carefully before solving.
@@ -158,24 +175,26 @@ function Problem() {
 
                 result && (
 
-                    <Alert className="mt-8">
+                    <Alert
+                        className={`mt-8 ${
+                            result.passed
+                                ? "border-green-500 bg-green-950"
+                                : "border-red-500 bg-red-950"
+                        }`}
+                    >
 
-                        <AlertTitle>
+                        <AlertTitle className="text-lg font-semibold">
 
-                            {result.message}
+                            {result.passed ? "✅ Accepted" : "❌ " + result.message}
 
                         </AlertTitle>
 
-                        <AlertDescription>
+                        <AlertDescription className="mt-2">
 
                             {
-
                                 result.passed
-
-                                    ? "All hidden test cases passed."
-
-                                    : "Please debug your solution and try again."
-
+                                    ? "Congratulations! Your solution passed all hidden test cases."
+                                    : "Review your code, fix the bug, and submit again."
                             }
 
                         </AlertDescription>
