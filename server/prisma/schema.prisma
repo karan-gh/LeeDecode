@@ -40,6 +40,7 @@ model Topic {
 model Problem {
   id            Int          @id @default(autoincrement())
   title         String
+  functionName  String      
   description   String
 
   starterCode   String

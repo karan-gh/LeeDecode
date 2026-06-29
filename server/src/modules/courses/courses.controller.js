@@ -1,7 +1,6 @@
 const courseService = require("./courses.service");
 
 const getAllCourses = async (req, res) => {
-    console.log("Hello");
     try {
         const courses = await courseService.getAllCourses();
 
