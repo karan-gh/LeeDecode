@@ -4,9 +4,13 @@ const submit = async (req, res) => {
 
     try {
 
-        const { problemId, code } = req.body;
+            const { problemId, code } = req.body;
 
-        const result = await submissionService.submitCode(problemId, code);
+            const result = await submissionService.submitCode(
+                req.user.id,
+                problemId,
+                code
+            );
 
         res.json(result);
 

@@ -5,7 +5,7 @@ function Sidebar() {
 
     return (
 
-        <aside className="w-64 border-r bg-background p-5">
+        <aside className="w-64 border-r bg-background p-5 h-full flex-shrink-0">
 
             <nav className="space-y-2">
 

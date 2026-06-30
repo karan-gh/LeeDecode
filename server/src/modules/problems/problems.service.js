@@ -1,8 +1,27 @@
 const prisma = require("../../config/prisma");
 
-const getProblemsByTopic = async (topicId) => {
+const getProblemsByTopic = async (topicId, userId) => {
 
-    return await prisma.problem.findMany({
+    const topic = await prisma.topic.findUnique({
+
+        where: {
+            id: Number(topicId)
+        },
+
+        select: {
+            id: true,
+            title: true,
+
+            course: {
+                select: {
+                    title: true
+                }
+            }
+        }
+
+    });
+
+    const problems = await prisma.problem.findMany({
 
         where: {
             topicId: Number(topicId)
@@ -13,7 +32,8 @@ const getProblemsByTopic = async (topicId) => {
             title: true,
             description: true,
             starterCode: true,
-            displayOrder: true
+            displayOrder: true,
+            difficulty: true
         },
 
         orderBy: {
@@ -21,6 +41,39 @@ const getProblemsByTopic = async (topicId) => {
         }
 
     });
+
+    const acceptedSubmissions = await prisma.submission.findMany({
+
+        where: {
+            userId,
+            passed: true
+        },
+
+        select: {
+            problemId: true
+        }
+
+    });
+
+    const completedProblems = new Set(
+
+        acceptedSubmissions.map(submission => submission.problemId)
+
+    );
+
+    return {
+
+        topic,
+
+        problems: problems.map(problem => ({
+
+            ...problem,
+
+            completed: completedProblems.has(problem.id)
+
+        }))
+
+    };
 
 };
 

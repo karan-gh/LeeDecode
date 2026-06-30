@@ -1,6 +1,6 @@
 const prisma = require("../../config/prisma");
 
-const submitCode = async (problemId, code) => {
+const submitCode = async (userId, problemId, code) => {
 
     const problem = await prisma.problem.findUnique({
         where: {
@@ -30,6 +30,13 @@ const submitCode = async (problemId, code) => {
 
     } catch {
 
+        await prisma.submission.create({
+            data: {
+                userId,
+                problemId: Number(problemId),
+                passed: false
+            }
+        });
         return {
             passed: false,
             message: "Code has syntax errors."
@@ -48,7 +55,13 @@ const submitCode = async (problemId, code) => {
             output = userFunction(...input);
 
         } catch {
-
+                await prisma.submission.create({
+                    data: {
+                        userId,
+                        problemId: Number(problemId),
+                        passed: false
+                    }
+                });
             return {
                 passed: false,
                 message: "Runtime Error"
@@ -58,6 +71,14 @@ const submitCode = async (problemId, code) => {
 
         if (JSON.stringify(output) !== JSON.stringify(expected)) {
 
+                await prisma.submission.create({
+                    data: {
+                        userId,
+                        problemId: Number(problemId),
+                        passed: false
+                    }
+                });
+
             return {
                 passed: false,
                 message: "Wrong Answer"
@@ -66,6 +87,15 @@ const submitCode = async (problemId, code) => {
         }
 
     }
+    
+
+        await prisma.submission.create({
+            data: {
+                userId,
+                problemId: Number(problemId),
+                passed: true
+            }
+        });
 
     return {
         passed: true,

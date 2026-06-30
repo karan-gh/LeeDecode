@@ -63,147 +63,191 @@ function Problem() {
 
         <Layout>
 
-            <h1 className="text-4xl font-bold mb-8">
+            <div className="h-full overflow-hidden flex flex-col">
 
-                {problem.title}
+                <div className="mb-4">
 
-            </h1>
+                    <h1 className="text-3xl font-bold">
 
-            <div className="grid lg:grid-cols-2 gap-8">
+                        {problem.title}
 
-                <Card>
+                    </h1>
 
-                    <CardHeader>
+                    <div className="flex gap-3 mt-3 flex-wrap">
 
-                        <CardTitle>
+                        <span className="px-3 py-1 rounded-full bg-green-600 text-white text-sm">
 
-                            Problem
+                            {problem.difficulty}
 
-                        </CardTitle>
+                        </span>
 
-                            <div className="mb-6 flex gap-3 flex-wrap">
+                        <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-sm">
 
-                                <span className="px-3 py-1 rounded-full bg-green-600 text-white text-sm">
-                                    {problem.difficulty}
-                                </span>
+                            {problem.topic.title}
 
-                                <span className="px-3 py-1 rounded-full bg-blue-600 text-white text-sm">
-                                    {problem.topic.title}
-                                </span>
+                        </span>
 
-                                <span className="px-3 py-1 rounded-full bg-purple-600 text-white text-sm">
-                                    {problem.topic.course.title}
-                                </span>
+                        <span className="px-3 py-1 rounded-full bg-purple-600 text-white text-sm">
 
-                            </div>
+                            {problem.topic.course.title}
 
+                        </span>
 
-                        <CardDescription>
+                    </div>
 
-                            Read carefully before solving.
+                </div>
 
-                        </CardDescription>
+                <div className="grid lg:grid-cols-2 gap-6 flex-1 min-h-0">
 
-                    </CardHeader>
+                    <Card className="flex flex-col min-h-0">
 
-                    <CardContent>
+                        <CardHeader>
 
-                        <p>
+                            <CardTitle>
 
-                            {problem.description}
+                                Problem
 
-                        </p>
+                            </CardTitle>
 
-                    </CardContent>
+                            <CardDescription>
 
-                </Card>
+                                Read carefully before solving.
 
-                <Card>
+                            </CardDescription>
 
-                    <CardHeader>
+                        </CardHeader>
 
-                        <CardTitle>
+                        <CardContent className="flex-1 overflow-y-auto">
 
-                            Code Editor
+                            <p className="whitespace-pre-wrap">
 
-                        </CardTitle>
+                                {problem.description}
 
-                    </CardHeader>
+                            </p>
 
-                    <CardContent>
+                        </CardContent>
 
-                        <CardContent>
+                    </Card>
+
+                    <Card className="flex flex-col min-h-0">
+
+                        <CardHeader>
+
+                            <CardTitle>
+
+                                Code Editor
+
+                            </CardTitle>
+
+                        </CardHeader>
+
+                        <CardContent className="flex-1 p-0 overflow-hidden">
 
                             <Editor
-                                height="500px"
+
+                                height="100%"
+
                                 defaultLanguage="javascript"
+
                                 theme="vs-dark"
+
                                 value={code}
+
                                 onChange={(value) => setCode(value)}
+
                                 options={{
+
                                     fontSize: 15,
+
                                     minimap: {
+
                                         enabled: false
+
                                     },
+
                                     scrollBeyondLastLine: false,
+
                                     automaticLayout: true
+
                                 }}
+
                             />
 
                         </CardContent>
 
-                    </CardContent>
+                    </Card>
 
-                </Card>
+                </div>
 
-            </div>
+                <div className="mt-4 border-t pt-4 flex items-center gap-4">
 
-            <div className="mt-8">
+                    <Button
 
-                <Button
-                    onClick={handleSubmit}
-                    size="lg"
-                >
+                        onClick={handleSubmit}
 
-                    Submit Solution
+                        size="lg"
 
-                </Button>
-
-            </div>
-
-            {
-
-                result && (
-
-                    <Alert
-                        className={`mt-8 ${
-                            result.passed
-                                ? "border-green-500 bg-green-950"
-                                : "border-red-500 bg-red-950"
-                        }`}
                     >
 
-                        <AlertTitle className="text-lg font-semibold">
+                        Submit Solution
 
-                            {result.passed ? "✅ Accepted" : "❌ " + result.message}
+                    </Button>
 
-                        </AlertTitle>
+                    {
 
-                        <AlertDescription className="mt-2">
+                        result && (
 
-                            {
-                                result.passed
-                                    ? "Congratulations! Your solution passed all hidden test cases."
-                                    : "Review your code, fix the bug, and submit again."
-                            }
+                            <Alert
 
-                        </AlertDescription>
+                                className={`flex-1 ${
 
-                    </Alert>
+                                    result.passed
 
-                )
+                                        ? "border-green-500 bg-green-950"
 
-            }
+                                        : "border-red-500 bg-red-950"
+
+                                }`}
+
+                            >
+
+                                <AlertTitle>
+
+                                    {
+
+                                        result.passed
+
+                                            ? "✅ Accepted"
+
+                                            : "❌ " + result.message
+
+                                    }
+
+                                </AlertTitle>
+
+                                <AlertDescription>
+
+                                    {
+
+                                        result.passed
+
+                                            ? "All hidden test cases passed."
+
+                                            : "Please debug your solution and try again."
+
+                                    }
+
+                                </AlertDescription>
+
+                            </Alert>
+
+                        )
+
+                    }
+
+                </div>
+
+            </div>
 
         </Layout>
 

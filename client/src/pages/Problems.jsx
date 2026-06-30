@@ -22,14 +22,16 @@ function Problems() {
 
     const [problems, setProblems] = useState([]);
 
+    const [topic, setTopic] = useState(null);
+
     useEffect(() => {
 
         async function fetchProblems() {
 
             const response = await api.get(`/problems/topic/${topicId}`);
 
+            setTopic(response.data.topic);
             setProblems(response.data.problems);
-
         }
 
         fetchProblems();
@@ -40,9 +42,21 @@ function Problems() {
 
         <Layout>
 
-            <h1 className="text-4xl font-bold mb-8">
-                Debugging Problems
-            </h1>
+                <div className="mb-8">
+
+                    <p className="text-sm text-muted-foreground">
+
+                        {topic?.course.title} &gt; {topic?.title}
+
+                    </p>
+
+                    <h1 className="text-4xl font-bold mt-2">
+
+                        {topic?.title}
+
+                    </h1>
+
+                </div>
 
             <div className="grid gap-6">
 
@@ -57,11 +71,27 @@ function Problems() {
 
                             <div className="flex justify-between items-center">
 
-                                <CardTitle>
+                                <div className="flex items-center justify-between">
 
-                                    🐞 {problem.title}
+                                    <h2 className="font-semibold">
 
-                                </CardTitle>
+                                        {problem.title}
+
+                                    </h2>
+
+                                    {
+                                        problem.completed && (
+
+                                            <Badge className="bg-green-600">
+
+                                                Completed
+
+                                            </Badge>
+
+                                        )
+                                    }
+
+                                </div>
 
                                 <Badge>
 

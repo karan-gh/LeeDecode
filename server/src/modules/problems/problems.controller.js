@@ -4,11 +4,15 @@ const getProblemsByTopic = async (req, res) => {
 
     try {
 
-        const problems = await problemService.getProblemsByTopic(req.params.topicId);
-
+            const data = await problemService.getProblemsByTopic(
+                req.params.topicId,
+                req.user.id
+            );
+            
         res.status(200).json({
             success: true,
-            problems
+            topic: data.topic,
+            problems: data.problems
         });
 
     } catch (error) {
