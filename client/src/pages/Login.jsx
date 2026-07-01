@@ -26,8 +26,9 @@ function Login() {
                 password
             });
 
+            
             localStorage.setItem("token", response.data.token);
-
+            localStorage.setItem("username", response.data.user.name);
             navigate("/dashboard");
 
         } catch {
