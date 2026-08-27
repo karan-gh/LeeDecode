@@ -1,14 +1,14 @@
 # LeeDecode
 
-LeeDecode is a full-stack coding platform inspired by LeetCode, built to help users practice coding problems and track their progress.
+LeeDecode is a full-stack debugging platform designed to help developers identify and fix bugs in their code through an interactive debugging experience.
 
 ## Features
 
-* Coding problems with different difficulty levels
-* Online code editor and code execution
+* Interactive code debugging
+* Code editor with debugging support
 * User authentication
-* Problem submissions
-* Progress tracking
+* Backend API for managing debugging sessions
+* Database integration
 * Responsive web interface
 
 ## Tech Stack
@@ -16,7 +16,6 @@ LeeDecode is a full-stack coding platform inspired by LeetCode, built to help us
 * **Frontend:** React.js
 * **Backend:** Node.js, Express.js
 * **Database:** MongoDB
-* **Authentication:** JWT
 
 ## Getting Started
 
@@ -29,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Open another terminal for the server:
+For the server, open another terminal:
 
 ```bash
 cd LeeDecode/server
@@ -37,4 +36,4 @@ npm install
 npm run dev
 ```
 
-Make sure to configure the required environment variables before running the application.
+Configure the required environment variables before running the application.
